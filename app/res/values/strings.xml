@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NekoWear</string>
+    <string name="fake_title">蓝牙已断开</string>
+    <string name="fake_subtitle">与手机连接已断开</string>
+
+    <string name="accessibility_service_label">自动隐藏辅助</string>
+    <string name="accessibility_description">在离开隐藏应用后自动恢复隐藏状态</string>
+    <string name="device_admin_description">隐藏和恢复指定应用的桌面图标</string>
+
+    <string name="hidden_title">隐藏应用</string>
+    <string name="hidden_empty">还没有隐藏的应用\n点下方「管理」选择</string>
+    <string name="manage_button">管理</string>
+    <string name="manage_title">选择要隐藏的应用</string>
+    <string name="manage_done">完成</string>
+    <string name="status_hidden">已隐藏</string>
+    <string name="status_visible">隐藏</string>
+    <string name="restore_all">全部取消隐藏</string>
+    <string name="exit_device_owner">退出设备管理…</string>
+
+    <string name="settings_button">设置</string>
+    <string name="settings_title">设置</string>
+    <string name="settings_hold_label">长按时长</string>
+    <string name="settings_hold_value">%1$d 秒</string>
+    <string name="settings_hold_hint">1–30 秒，默认 10 秒</string>
+    <string name="settings_minus">−</string>
+    <string name="settings_plus">+</string>
+    <string name="settings_about">关于软件 &amp; 使用教程</string>
+    <string name="author_name">一只狐</string>
+    <string name="settings_author">作者：一只狐</string>
+    <string name="settings_back">返回</string>
+    <string name="about_title">关于软件 &amp; 使用教程</string>
+    <string name="about_back">返回设置</string>
+    <string name="about_content">NekoWear v1.1\n作者：一只狐\n\n一款藏在“蓝牙已断开”假页面后的应用隐藏工具。\n基于 Device Owner 实现，无需 Shizuku。\n\n使用教程\n1. 打开应用列表中的 NekoWear。\n2. 按住“蓝牙已断开”文字，达到设置的长按时长。\n3. 进入隐藏应用列表后点“管理”，选择要隐藏的 App。\n4. 点击隐藏列表中的 App 可临时启动；返回桌面后会自动重新隐藏。\n5. 在“设置”中可以调整长按时长（1–30 秒，默认 10 秒）。\n6. 卸载前请在“管理 → 退出设备管理”中恢复全部 App 并交还权限。\n\n注意\n隐藏期间 App 会停止运行，数据保留。\n请保持“自动隐藏辅助”无障碍服务开启。\n不要在有隐藏 App 时清除 NekoWear 的数据。</string>
+
+    <string name="dialog_ok">确定</string>
+    <string name="dialog_cancel">取消</string>
+    <string name="dialog_open">去开启</string>
+    <string name="dialog_close">关闭</string>
+
+    <string name="no_device_owner_title">需要激活设备管理</string>
+    <string name="no_device_owner_message">请在连接手表的电脑上运行：\n\nadb shell dpm set-device-owner com.btguard.watch/.AdminReceiver\n\n激活后才能隐藏和恢复应用。</string>
+
+    <string name="no_accessibility_title">需要开启无障碍服务</string>
+    <string name="no_accessibility_message">开启后，离开隐藏应用时会自动重新隐藏它的桌面图标。\n\n是否现在去开启？</string>
+
+    <string name="restore_all_title">全部取消隐藏？</string>
+    <string name="restore_all_message">本软件隐藏的所有应用都会恢复桌面图标。</string>
+    <string name="exit_owner_title">退出设备管理？</string>
+    <string name="exit_owner_message">会先恢复全部隐藏应用，再退出设备所有者模式。退出后隐藏功能将不可用，需要重新通过 ADB 激活。</string>
+
+    <string name="toast_hidden">已隐藏：%1$s</string>
+    <string name="toast_restored">已恢复：%1$s</string>
+    <string name="toast_hide_failed">隐藏失败：%1$s</string>
+    <string name="toast_restore_failed">恢复失败：%1$s</string>
+    <string name="toast_all_restored">已全部恢复</string>
+    <string name="toast_some_restore_failed">部分应用恢复失败</string>
+    <string name="toast_owner_exited">已退出设备管理</string>
+    <string name="toast_owner_exit_failed">退出设备管理失败</string>
+    <string name="toast_launch_failed">启动失败：%1$s</string>
+
+    <string name="accessibility_unavailable_title">无障碍服务尚未连接</string>
+    <string name="accessibility_unavailable_message">系统还没有连接自动隐藏服务。请稍后重试，或在系统设置中关闭再重新开启本软件的无障碍服务。</string>
+</resources>

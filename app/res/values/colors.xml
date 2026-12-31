@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF000000</color>
+    <color name="text_primary">#FFF5F7FA</color>
+    <color name="text_secondary">#FF8A919C</color>
+    <color name="accent">#FF4C8DFF</color>
+    <color name="danger">#FFFF6B6B</color>
+    <color name="icon_muted">#FF8A919C</color>
+    <color name="text_dialog">#FFC9CED6</color>
+</resources>
