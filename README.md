@@ -18,6 +18,7 @@ NekoWear 不是 Wear OS 应用。它使用 Android **Device Owner** 隐藏指定
 - 打开应用列表里的 **NekoWear**，显示“**蓝牙已断开**”；不会读取或修改真实蓝牙状态。
 - **长按“蓝牙已断开”这行文字**（不是长按整个屏幕）达到设定时长，进入隐藏应用列表。
 - 长按时长可在 **设置 → 长按时长** 中调整：**1–30 秒，默认 10 秒**，步进 1 秒。
+- 界面大小可在 **设置 → 界面大小** 中调整：**80%–120%，默认 100%**，步进 5%；返回上一级后生效。
 - 在隐藏列表点 **管理**，逐个隐藏/恢复指定 App 的桌面图标。
 - 点击隐藏列表中的 App 可临时取消隐藏并启动；返回桌面后，无障碍服务会自动重新隐藏它。
 - 支持 **全部取消隐藏**。
@@ -36,8 +37,8 @@ NekoWear 不是 Wear OS 应用。它使用 Android **Device Owner** 隐藏指定
 2. 点击 **NekoWear**（角色头像图标）。
 3. 看到“蓝牙已断开”后，按住这行文字直到设定时长（默认 10 秒）。短按无效果。
 4. 进入隐藏应用列表后：
-   - **管理**：在 App 列表中点击右侧“隐藏/已隐藏”切换隐藏状态；
-   - **设置**：调整长按时长、打开“关于软件 & 使用教程”、查看作者“一只狐”；
+   - **管理**：在 App 列表中点击右侧开关切换隐藏状态；
+   - **设置**：调整长按时长和界面大小、打开“关于软件 & 使用教程”、查看作者“一只狐”；设置页的“返回”会回到隐藏应用列表；
    - **返回**：回到“蓝牙已断开”伪装页。
 5. 在隐藏列表中点击某个 App 可启动它；按 Home 回到桌面后会自动重新隐藏。
 6. 卸载前进入 **管理 → 退出设备管理…**，先恢复全部隐藏 App 再退出 Device Owner。
@@ -61,12 +62,12 @@ NekoWear 不是 Wear OS 应用。它使用 Android **Device Owner** 隐藏指定
 powershell -ExecutionPolicy Bypass -File .\install-watch.ps1
 ```
 
-脚本会安装 `out\nekowear-1.1.apk`、检查并设置 Device Owner、启用无障碍服务、启动应用。脚本优先使用 PATH 中的 `adb`，找不到时尝试本地 Android 工具目录；也可以用 `-Adb <路径>` 指定。
+脚本会安装 `out\nekowear-1.2fix.apk`、检查并设置 Device Owner、启用无障碍服务、启动应用。脚本优先使用 PATH 中的 `adb`，找不到时尝试本地 Android 工具目录；也可以用 `-Adb <路径>` 指定。
 
 手动命令：
 
 ```bash
-adb install -r out\nekowear-1.1.apk
+adb install -r out\nekowear-1.2fix.apk
 adb shell dpm set-device-owner com.btguard.watch/.AdminReceiver
 adb shell settings put secure enabled_accessibility_services com.btguard.watch/com.btguard.watch.AppWatchService
 adb shell settings put secure accessibility_enabled 1
@@ -92,7 +93,7 @@ tools/IconGen.java   从图片生成各密度圆形图标
 tools/icon-source.jpg 图标源图片
 build.ps1            一键构建（aapt2 + javac + d8 + zipalign + apksigner）
 install-watch.ps1    安装 / 激活脚本
-out/nekowear-1.1.apk 已签名 APK
+out/nekowear-1.2fix.apk 已签名 APK
 docs/                README 截图与图标预览
 ```
 
@@ -109,9 +110,10 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 powershell -ExecutionPolicy Bypass -File .\build.ps1 -Keystore .\my-release.jks -KsPass '<口令>' -KeyAlias mykey
 ```
 
-**签名私钥不包含在本仓库中。** `out/nekowear-1.1.apk` 是用作者本地密钥签名的发布版本；更新安装和卸载重装应使用同一签名密钥，或换新包名/卸载后重新安装。`build.ps1` 中的 Android SDK、JDK、build-tools 路径是本机环境，换电脑时请修改顶部变量。
+**签名私钥不包含在本仓库中。** `out/nekowear-1.2fix.apk` 是用作者本地密钥签名的发布版本；更新安装和卸载重装应使用同一签名密钥，或换新包名/卸载后重新安装。`build.ps1` 中的 Android SDK、JDK、build-tools 路径是本机环境，换电脑时请修改顶部变量。
 
 ## 版本
 
+- **v1.2fix**：Material 3 风格界面；弹簧回弹动画；重排按钮；设置页“返回”回到隐藏应用列表；新增界面大小调节（80%–120%，默认 100%，退出设置后生效）。
 - **v1.1**：应用名改为 NekoWear；新角色图标；新增设置入口；长按时长可调（1–30 秒）；新增“关于软件 & 使用教程”；标注作者“一只狐”。
 - **v1.0**：Device Owner 隐藏、伪装蓝牙断开页、10 秒长按、隐藏应用列表、自动重新隐藏。

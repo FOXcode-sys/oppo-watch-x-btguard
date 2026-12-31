@@ -1,14 +1,1 @@
-<?xml version="1.0" encoding="utf-8"?>
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="52dp"
-    android:background="?android:attr/selectableItemBackground"
-    android:clickable="true"
-    android:focusable="true"
-    android:gravity="center"
-    android:includeFontPadding="false"
-    android:paddingLeft="28dp"
-    android:paddingRight="28dp"
-    android:text="@string/exit_device_owner"
-    android:textColor="@color/danger"
-    android:textSize="11sp" />
+<TextView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="46dp" android:gravity="center" android:clickable="true" android:focusable="true" android:background="@drawable/footer_danger" android:stateListAnimator="@animator/press" android:text="@string/exit_device_owner" android:textColor="@color/danger" android:textSize="11sp"/>

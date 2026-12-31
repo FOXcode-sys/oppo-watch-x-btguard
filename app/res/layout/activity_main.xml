@@ -15,8 +15,10 @@
 
         <ImageView
             android:id="@+id/img_bt"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:padding="16dp"
+            android:background="@drawable/circle"
             android:contentDescription="@string/fake_title"
             android:src="@drawable/ic_bt_off" />
 

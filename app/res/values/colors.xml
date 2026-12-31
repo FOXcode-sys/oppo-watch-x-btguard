@@ -1,10 +1,1 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <color name="bg">#FF000000</color>
-    <color name="text_primary">#FFF5F7FA</color>
-    <color name="text_secondary">#FF8A919C</color>
-    <color name="accent">#FF4C8DFF</color>
-    <color name="danger">#FFFF6B6B</color>
-    <color name="icon_muted">#FF8A919C</color>
-    <color name="text_dialog">#FFC9CED6</color>
-</resources>
+<resources><color name="bg">#FF000000</color><color name="text_primary">#FFE2E2E9</color><color name="text_secondary">#FFC4C6D0</color><color name="text_dialog">#FFC4C6D0</color><color name="accent">#FFA8C7FA</color><color name="on_accent">#FF062E6F</color><color name="tonal">#FF3E4759</color><color name="on_tonal">#FFDAE2F9</color><color name="surface">#FF1D2024</color><color name="surface_high">#FF33353A</color><color name="outline">#FF8E9099</color><color name="danger">#FFFFB4AB</color><color name="danger_box">#FF5C1512</color><color name="icon_muted">#FFA8C7FA</color></resources>

@@ -53,33 +53,9 @@
             android:gravity="center_horizontal"
             android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/dialog_positive"
-                android:layout_width="128dp"
-                android:layout_height="wrap_content"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:paddingTop="8dp"
-                android:paddingBottom="8dp"
-                android:textColor="@color/accent"
-                android:textSize="14sp" />
+            <TextView android:id="@+id/dialog_positive" style="@style/Btn.Filled" android:layout_width="120dp" android:layout_gravity="center_horizontal" android:layout_marginTop="4dp"/>
 
-            <TextView
-                android:id="@+id/dialog_negative"
-                android:layout_width="128dp"
-                android:layout_height="wrap_content"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:paddingTop="8dp"
-                android:paddingBottom="8dp"
-                android:textColor="@color/text_secondary"
-                android:textSize="13sp" />
+            <TextView android:id="@+id/dialog_negative" style="@style/Btn.Tonal" android:layout_width="120dp" android:layout_gravity="center_horizontal" android:layout_marginTop="4dp"/>
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

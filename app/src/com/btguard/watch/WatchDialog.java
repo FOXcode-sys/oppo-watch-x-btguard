@@ -66,6 +66,7 @@ final class WatchDialog {
         }
 
         dialog.show();
+        Spring.enter(dialog.findViewById(R.id.dialog_title).getRootView());
 
         if (window != null) {
             window.setLayout(

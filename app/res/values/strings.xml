@@ -14,7 +14,7 @@
     <string name="manage_title">选择要隐藏的应用</string>
     <string name="manage_done">完成</string>
     <string name="status_hidden">已隐藏</string>
-    <string name="status_visible">隐藏</string>
+    <string name="status_visible">未隐藏</string>
     <string name="restore_all">全部取消隐藏</string>
     <string name="exit_device_owner">退出设备管理…</string>
 
@@ -23,6 +23,9 @@
     <string name="settings_hold_label">长按时长</string>
     <string name="settings_hold_value">%1$d 秒</string>
     <string name="settings_hold_hint">1–30 秒，默认 10 秒</string>
+    <string name="settings_ui_scale_label">界面大小</string>
+    <string name="settings_ui_scale_value">%1$d%%</string>
+    <string name="settings_ui_scale_hint" formatted="false">80%–120%，默认 100%，返回后生效</string>
     <string name="settings_minus">−</string>
     <string name="settings_plus">+</string>
     <string name="settings_about">关于软件 &amp; 使用教程</string>
@@ -31,7 +34,7 @@
     <string name="settings_back">返回</string>
     <string name="about_title">关于软件 &amp; 使用教程</string>
     <string name="about_back">返回设置</string>
-    <string name="about_content">NekoWear v1.1\n作者：一只狐\n\n一款藏在“蓝牙已断开”假页面后的应用隐藏工具。\n基于 Device Owner 实现，无需 Shizuku。\n\n使用教程\n1. 打开应用列表中的 NekoWear。\n2. 按住“蓝牙已断开”文字，达到设置的长按时长。\n3. 进入隐藏应用列表后点“管理”，选择要隐藏的 App。\n4. 点击隐藏列表中的 App 可临时启动；返回桌面后会自动重新隐藏。\n5. 在“设置”中可以调整长按时长（1–30 秒，默认 10 秒）。\n6. 卸载前请在“管理 → 退出设备管理”中恢复全部 App 并交还权限。\n\n注意\n隐藏期间 App 会停止运行，数据保留。\n请保持“自动隐藏辅助”无障碍服务开启。\n不要在有隐藏 App 时清除 NekoWear 的数据。</string>
+    <string name="about_content" formatted="false">NekoWear v1.2fix\n作者：一只狐\n\n一款藏在“蓝牙已断开”假页面后的应用隐藏工具。\n基于 Device Owner 实现，无需 Shizuku。\n\n使用教程\n1. 打开应用列表中的 NekoWear。\n2. 按住“蓝牙已断开”文字，达到设置的长按时长。\n3. 进入隐藏应用列表后点“管理”，选择要隐藏的 App。\n4. 点击隐藏列表中的 App 可临时启动；返回桌面后会自动重新隐藏。\n5. 在“设置”中可以调整长按时长（1–30 秒，默认 10 秒）和界面大小（80%–120%，默认 100%）。\n6. 界面大小在返回上一级后生效；设置页的“返回”会回到隐藏应用列表。\n7. 卸载前请在“管理 → 退出设备管理”中恢复全部 App 并交还权限。\n\n注意\n隐藏期间 App 会停止运行，数据保留。\n请保持“自动隐藏辅助”无障碍服务开启。\n不要在有隐藏 App 时清除 NekoWear 的数据。</string>
 
     <string name="dialog_ok">确定</string>
     <string name="dialog_cancel">取消</string>

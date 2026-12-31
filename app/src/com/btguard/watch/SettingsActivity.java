@@ -16,6 +16,9 @@ public class SettingsActivity extends BaseActivity {
     private TextView holdValue;
     private TextView minusButton;
     private TextView plusButton;
+    private TextView uiScaleValue;
+    private TextView uiScaleMinusButton;
+    private TextView uiScalePlusButton;
 
     private boolean aboutMode;
     private boolean screenReceiverRegistered;
@@ -39,6 +42,9 @@ public class SettingsActivity extends BaseActivity {
         holdValue = (TextView) findViewById(R.id.tv_hold_value);
         minusButton = (TextView) findViewById(R.id.btn_minus);
         plusButton = (TextView) findViewById(R.id.btn_plus);
+        uiScaleValue = (TextView) findViewById(R.id.tv_ui_scale_value);
+        uiScaleMinusButton = (TextView) findViewById(R.id.btn_scale_minus);
+        uiScalePlusButton = (TextView) findViewById(R.id.btn_scale_plus);
 
         registerReceiver(screenOffReceiver, new IntentFilter(Intent.ACTION_SCREEN_OFF));
         screenReceiverRegistered = true;
@@ -55,6 +61,18 @@ public class SettingsActivity extends BaseActivity {
                 adjustHold(1);
             }
         });
+        uiScaleMinusButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                adjustUiScale(-1);
+            }
+        });
+        uiScalePlusButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                adjustUiScale(1);
+            }
+        });
 
         TextView aboutButton = (TextView) findViewById(R.id.btn_about);
         aboutButton.setOnClickListener(new View.OnClickListener() {
@@ -67,7 +85,7 @@ public class SettingsActivity extends BaseActivity {
         settingsBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                finish();
+                backToVault();
             }
         });
         TextView aboutBack = (TextView) findViewById(R.id.btn_about_back);
@@ -79,12 +97,14 @@ public class SettingsActivity extends BaseActivity {
         });
 
         updateHoldValue();
+        updateUiScaleValue();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         updateHoldValue();
+        updateUiScaleValue();
     }
 
     @Override
@@ -112,8 +132,14 @@ public class SettingsActivity extends BaseActivity {
         if (aboutMode) {
             showSettings();
         } else {
-            super.onBackPressed();
+            backToVault();
         }
+    }
+
+    /** Returns to the previous screen: the hidden-app list. */
+    private void backToVault() {
+        startActivity(new Intent(this, VaultActivity.class));
+        finish();
     }
 
     private void adjustHold(int delta) {
@@ -141,16 +167,44 @@ public class SettingsActivity extends BaseActivity {
         plusButton.setAlpha(canIncrease ? 1f : 0.35f);
     }
 
+    private void adjustUiScale(int delta) {
+        int current = AppPrefs.getUiScalePercent(this);
+        int next = AppPrefs.clampUiScale(current + delta * AppPrefs.UI_SCALE_STEP);
+        if (next == current) {
+            return;
+        }
+        AppPrefs.setUiScalePercent(this, next);
+        updateUiScaleValue();
+        if (uiScaleValue != null) {
+            uiScaleValue.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+        }
+    }
+
+    private void updateUiScaleValue() {
+        int percent = AppPrefs.getUiScalePercent(this);
+        uiScaleValue.setText(getString(R.string.settings_ui_scale_value, percent));
+
+        boolean canDecrease = percent > AppPrefs.MIN_UI_SCALE_PERCENT;
+        boolean canIncrease = percent < AppPrefs.MAX_UI_SCALE_PERCENT;
+        uiScaleMinusButton.setEnabled(canDecrease);
+        uiScaleMinusButton.setAlpha(canDecrease ? 1f : 0.35f);
+        uiScalePlusButton.setEnabled(canIncrease);
+        uiScalePlusButton.setAlpha(canIncrease ? 1f : 0.35f);
+    }
+
     private void showAbout() {
         aboutMode = true;
         settingsSection.setVisibility(View.GONE);
         aboutSection.setVisibility(View.VISIBLE);
+        Spring.enter(aboutSection);
     }
 
     private void showSettings() {
         aboutMode = false;
         aboutSection.setVisibility(View.GONE);
         settingsSection.setVisibility(View.VISIBLE);
+        Spring.enter(settingsSection);
         updateHoldValue();
+        updateUiScaleValue();
     }
 }

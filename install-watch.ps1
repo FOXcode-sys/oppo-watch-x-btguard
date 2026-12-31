@@ -7,7 +7,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 if ([string]::IsNullOrEmpty($Apk)) {
-    $Apk = Join-Path $PSScriptRoot 'out\nekowear-1.1.apk'
+    $Apk = Join-Path $PSScriptRoot 'out\nekowear-1.2fix.apk'
 }
 
 if ([string]::IsNullOrEmpty($Adb)) {

@@ -29,9 +29,9 @@ $manifest = Join-Path $app 'AndroidManifest.xml'
 $resDir = Join-Path $app 'res'
 $srcDir = Join-Path $app 'src'
 $iconSource = Join-Path $root 'tools\icon-source.jpg'
-$versionCode = 2
-$versionName = '1.1'
-$apkName = 'nekowear-1.1.apk'
+$versionCode = 4
+$versionName = '1.2fix'
+$apkName = 'nekowear-1.2fix.apk'
 
 if ([string]::IsNullOrEmpty($Keystore)) {
     $Keystore = Join-Path $root 'btguard.jks'

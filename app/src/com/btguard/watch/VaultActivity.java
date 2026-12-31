@@ -205,6 +205,7 @@ public class VaultActivity extends BaseActivity {
         manageMode = true;
         listSection.setVisibility(View.GONE);
         manageSection.setVisibility(View.VISIBLE);
+        Spring.enter(manageSection);
         updateManageFooters();
         loadManageApps();
     }
@@ -213,6 +214,7 @@ public class VaultActivity extends BaseActivity {
         manageMode = false;
         manageSection.setVisibility(View.GONE);
         listSection.setVisibility(View.VISIBLE);
+        Spring.enter(listSection);
         loadHiddenApps();
     }
 
